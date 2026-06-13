@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>气血舒展训练生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__overlay">
+          <p class="eyebrow">温和活动 · 拉伸放松 · 久坐恢复</p>
+          <h1 id="page-title">气血舒展训练生成器</h1>
+          <p class="hero__copy">
+            选择今天的身体状态，生成一套轻柔、有节奏的活动和拉伸计划。
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="训练生成器">
+        <form class="planner" id="planner">
+          <div class="control-group">
+            <label for="scene">今天的场景</label>
+            <select id="scene" name="scene">
+              <option value="desk">久坐后活动</option>
+              <option value="morning">起床唤醒</option>
+              <option value="sleep">睡前放松</option>
+              <option value="legs">腿沉胀舒展</option>
+              <option value="shoulders">肩颈紧绷</option>
+              <option value="back">腰背发紧</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="duration">训练时间</label>
+            <div class="segmented" role="radiogroup" aria-label="训练时间">
+              <label><input type="radio" name="duration" value="5" />5 分钟</label>
+              <label><input type="radio" name="duration" value="10" checked />10 分钟</label>
+              <label><input type="radio" name="duration" value="15" />15 分钟</label>
+              <label><input type="radio" name="duration" value="20" />20 分钟</label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="intensity">强度</label>
+            <div class="segmented" role="radiogroup" aria-label="训练强度">
+              <label><input type="radio" name="intensity" value="soft" checked />轻柔</label>
+              <label><input type="radio" name="intensity" value="normal" />标准</label>
+              <label><input type="radio" name="intensity" value="warm" />微热</label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>身体限制</label>
+            <div class="checks">
+              <label><input type="checkbox" name="limits" value="knee" />膝盖不舒服</label>
+              <label><input type="checkbox" name="limits" value="waist" />腰部不舒服</label>
+              <label><input type="checkbox" name="limits" value="shoulder" />肩颈不舒服</label>
+              <label><input type="checkbox" name="limits" value="no-floor" />不方便躺卧</label>
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit">
+            <span aria-hidden="true">↻</span>
+            生成今日舒展计划
+          </button>
+        </form>
+
+        <section class="routine" aria-live="polite">
+          <div class="routine__topline">
+            <div>
+              <p class="eyebrow">今日计划</p>
+              <h2 id="routine-title">久坐后 10 分钟舒展</h2>
+            </div>
+            <div class="badge" id="total-time">10 分钟</div>
+          </div>
+
+          <div class="motion-panel" id="motion-stage" aria-label="当前动作示意"></div>
+
+          <div class="timer" aria-label="训练倒计时">
+            <div class="timer__label" id="current-label">准备开始</div>
+            <div class="timer__time" id="timer-time">00:00</div>
+            <div class="timer__controls">
+              <button type="button" id="prev-step" class="icon-button" aria-label="上一个动作">‹</button>
+              <button type="button" id="start-pause" class="primary-button">开始训练</button>
+              <button type="button" id="next-step" class="icon-button" aria-label="下一个动作">›</button>
+            </div>
+          </div>
+
+          <ol class="steps" id="steps"></ol>
+
+          <div class="finish-row">
+            <button type="button" class="secondary-button" id="complete">完成并打卡</button>
+            <p id="streak">已完成 0 次</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="safety" aria-label="安全提示">
+        <h2>安全边界</h2>
+        <p>
+          这个工具用于日常活动、拉伸和放松，不用于诊断或治疗疾病。动作做到微酸和舒展即可，不追求疼痛感。
+        </p>
+        <p>
+          如果出现单侧小腿突然肿痛、发红发热、胸痛、气短、明显头晕，停止训练并及时就医。
+        </p>
+        <p>
+          本页不收集姓名、手机号或身体数据；完成次数只保存在当前浏览器里。
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
